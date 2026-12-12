@@ -1,0 +1,32 @@
+{
+  ".vibeshield/project.json": {
+    "mtime": 1797085798.6996741,
+    "seen": 1797086146.814473,
+    "ast_hash": "bbf2e4817504e23ec53cfab1efc92b25",
+    "semantic_hash": ""
+  },
+  "tests/test_socle.py": {
+    "mtime": 1797086143.9907734,
+    "seen": 1797086146.814476,
+    "ast_hash": "881704bdcb5ed37a933680d1620d3411",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797086138.754428,
+    "seen": 1797086146.8144782,
+    "ast_hash": "f899952e79fc3e1ade10b9b2a4dbc694",
+    "semantic_hash": ""
+  },
+  "SPECS-Fascicules-Sante-Publique-v2.md": {
+    "mtime": 1797085837.590755,
+    "seen": 1797086146.814479,
+    "ast_hash": "7d95a062e2014d48d9c501310b032e3b",
+    "semantic_hash": ""
+  },
+  "assets/Logo LegioFlow.png": {
+    "mtime": 1797085659.5004332,
+    "seen": 1797086146.8144798,
+    "ast_hash": "97bae2218e4d06e462e964aa5261a1dc",
+    "semantic_hash": ""
+  }
+}

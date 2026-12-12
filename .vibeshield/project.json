@@ -1,0 +1,13 @@
+{
+  "app": "vibeshield-quest",
+  "app_version": "0.24.1",
+  "slug": "2-legioflow",
+  "name": "2-LegioFlow",
+  "type": "python",
+  "agent": "",
+  "modele": "",
+  "sensitivity": {},
+  "location_mode": "adopted",
+  "updated_at": "2026-12-12T15:29:58",
+  "created_at": "2026-12-12T15:29:41"
+}
