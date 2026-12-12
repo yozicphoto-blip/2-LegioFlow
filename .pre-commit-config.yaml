@@ -1,0 +1,14 @@
+# Garde-fous locaux — aucun téléchargement : la config ne référence que du système.
+repos:
+  - repo: local
+    hooks:
+      - id: secrets-interdits
+        name: Aucun secret évident (clé API, jeton GitHub)
+        entry: bash -c 'git diff --cached -U0 --diff-filter=ACMR | grep -qIE "^\+.*((^|[^A-Za-z0-9])sk-[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,})" && exit 1 || exit 0'
+        language: system
+        pass_filenames: false
+      - id: pas-de-env
+        name: Aucun fichier .env commité
+        entry: bash -c 'git diff --cached --name-only --diff-filter=ACMR | grep -qE "(^|/)\.env$" && exit 1 || exit 0'
+        language: system
+        pass_filenames: false

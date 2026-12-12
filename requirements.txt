@@ -1,0 +1,11 @@
+# Dépendances de LegioFlow — versions figées (épinglées avec ==).
+# Image cible : python:3.11-slim (voir Dockerfile).
+# Pour mettre à jour : changer la version ici, puis « pip install -r requirements.txt ».
+
+fastapi==0.168.0
+pydantic==2.14.4
+uvicorn[standard]==0.56.0
+
+# Outils de test (non installés dans l'image de production).
+pytest==9.2.0
+httpx==0.29.0

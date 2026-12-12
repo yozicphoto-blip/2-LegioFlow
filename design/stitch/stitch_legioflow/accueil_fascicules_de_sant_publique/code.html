@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — Fascicules de santé publique (ARS Occitanie)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-valide': '#1B5E20',
+        'on-status-valide': '#FFFFFF',
+        'status-valide-bg': '#E2EFDA',
+        'on-status-valide-bg': '#103814',
+        'status-projet': '#8A4B00',
+        'on-status-projet': '#FFFFFF',
+        'status-projet-bg': '#FFF2CC',
+        'on-status-projet-bg': '#4A2800',
+        'status-demo': '#404945',
+        'on-status-demo': '#FFFFFF',
+        'status-demo-bg': '#E7E8E6',
+        'on-status-demo-bg': '#191C1B',
+        'lane-cvags': '#E2EFDA',
+        'on-lane-cvags': '#16381A',
+        'lane-ddse': '#FFF2CC',
+        'on-lane-ddse': '#4A2800',
+        'lane-labo': '#F9E6EC',
+        'on-lane-labo': '#4D172B',
+        'lane-cnr': '#F1DDF0',
+        'on-lane-cnr': '#431841',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#E1F6EB',
+        'light-secondary': '#50625B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0E4DA',
+        'light-on-secondary-container': '#152620',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#673831',
+        'light-on-tertiary-container': '#FFEDEA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#9ED1BD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- En-tête institutionnel -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Identité ARS -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">medical_information</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fascicules de santé publique</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">offline_pin</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Local · Hors-ligne</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">ARS Occitanie — Guides interactifs de procédures sanitaires et environnementales</span>
+          </div>
+        </div>
+
+        <!-- Bascule Consultation / Studio + Actions globales -->
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Espaces de l&#39;application" class="inline-flex items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-1">
+              <button role="tab" id="tab-consultation" aria-selected="true" aria-controls="panel-consultation" tabindex="0" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Consultation</span>
+              </button>
+              <button role="tab" id="tab-studio" aria-selected="false" aria-controls="panel-studio" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">design_services</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Studio (éditeur)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Importer un JSON</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Nouveau fascicule</span>
+            </button>
+
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Paramètres de l&#39;organisation ARS Occitanie" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Bandeau d'accueil, recherche globale et filtres de statut -->
+      <section aria-labelledby="accueil-heading" class="flex flex-col items-center text-center gap-gutter-lg pt-gutter-sm">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h1 id="accueil-heading" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface text-balance">
+            Bibliothèque des procédures régionales
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Consultez les logigrammes par acteur, accédez aux courriels types et vérifiez les formulaires CNR sans quitter votre poste.
+          </p>
+        </div>
+
+        <!-- Recherche globale -->
+        <div class="w-full flex flex-col items-center gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="global-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded focus-within:border-light-primary focus-within:outline focus-within:outline-2 focus-within:outline-light-primary">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant pl-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input-01" type="search" aria-label="Rechercher un fascicule, un bloc, un courriel ou un sigle" placeholder="Rechercher une procédure, un sigle (CNR, CVAGS, DD SE), un mél…" class="w-full bg-transparent border-0 py-3 pl-2.5 pr-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Lancer la recherche" class="mr-1.5 px-3.5 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Rechercher</span>
+            </button>
+          </form>
+
+          <!-- Filtres par statut -->
+          <div role="group" aria-label="Filtrer par statut documentaire" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button type="button" data-filter="tous" aria-pressed="true" class="filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Tous (4)</span>
+            </button>
+            <button type="button" data-filter="projet" aria-pressed="false" class="filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Projet (1)</span>
+            </button>
+            <button type="button" data-filter="demonstration" aria-pressed="false" class="filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Démonstration (3)</span>
+            </button>
+            <button type="button" data-filter="valide" aria-pressed="false" class="filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Validé (0)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grille des fascicules : 2 colonnes avec fiche pilote épinglée en pleine largeur -->
+      <section aria-labelledby="liste-fascicules-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <h2 id="liste-fascicules-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Fascicules disponibles
+          </h2>
+          <span id="results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            4 fascicules affichés
+          </span>
+        </div>
+
+        <div id="fascicules-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- CARTE PILOTE ÉPINGLÉE (pleine largeur sur 2 colonnes) -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="projet" data-search="légionellose ars occitanie fiche 6 comparaison souches cvags dd se cnr labo" class="fascicule-card lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm max-w-3xl">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <!-- COMPONENT: badge-status-projet -->
+                  <span data-component-id="badge-status-projet" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-projet-bg text-on-status-projet-bg border border-light-outline-variant">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">edit_document</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">PROJET</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Projet pilote</span>
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    v0.1-projet · Mis à jour le 12/12/2026
+                  </span>
+                </div>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+                  Procédure régionale « Légionellose »
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  ARS Occitanie · De l&#39;obtention des souches cliniques et environnementales à la communication des résultats et au financement.
+                </p>
+              </div>
+
+              <!-- Acteurs impliqués -->
+              <div class="flex flex-col items-start lg:items-end gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Couloirs d&#39;acteurs</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-cvags text-on-lane-cvags font-label text-label-md">CVAGS / IDE</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-ddse text-on-lane-ddse font-label text-label-md">DD SE</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-labo text-on-lane-labo font-label text-label-md">Labo env.</span>
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-cnr text-on-lane-cnr font-label text-label-md">CNR Lyon</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- Aperçu détaillé des modules directement sur la carte -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Module A</span>
+                  <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-status-demo-bg text-on-status-demo-bg font-label text-label-md">À valider</span>
+                </div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Phases I, II et III</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Squelette provisoire · En attente du document source.</p>
+              </div>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Module B</span>
+                  <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-status-demo-bg text-on-status-demo-bg font-label text-label-md">À valider</span>
+                </div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fiche 4 — Enquête</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Structure vide sans seuils chiffrés (source attendue).</p>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border border-light-primary rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Module C</span>
+                  <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-status-valide-bg text-on-status-valide-bg font-label text-label-md">Source</span>
+                </div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fiche 6 — Comparaison des souches</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 variantes · 9 paragraphes indexés · Financement.</p>
+              </div>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Boîte à outils</span>
+                  <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-status-valide-bg text-on-status-valide-bg font-label text-label-md">Source</span>
+                </div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Courriels &amp; formulaires CNR</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 modèles (F6.5.1 à F6.5.3) et 2 fiches CNR annotées.</p>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Couverture : 11 points à valider signalés avec le référent</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Ouvrir dans le Studio</span>
+                </button>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Consulter la Fiche 6</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- CARTE 2 : TIAC -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="demonstration" data-search="tiac toxi-infection alimentaire collective démonstration ddpp cvags" class="fascicule-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <!-- COMPONENT: badge-status-demo -->
+                <span data-component-id="badge-status-demo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-demo-bg text-on-status-demo-bg border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">science</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Démonstration</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v0.0-modele</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Toxi-infection alimentaire collective (TIAC)
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                ARS Occitanie · Modèle structurel réutilisable (CVAGS, DDPP, SpF, Laboratoire)
+              </p>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Gabarit prêt pour l&#39;import de la procédure régionale : alerte groupée, prélèvements alimentaires et enquête de cohorte.
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">2 modules squelettes</span>
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Couverture : 0 % source</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dupliquer</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Voir le gabarit</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- CARTE 3 : Intoxication au CO -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="demonstration" data-search="intoxication monoxyde de carbone co démonstration dd se sdis" class="fascicule-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <!-- COMPONENT: badge-status-demo -->
+                <span data-component-id="badge-status-demo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-demo-bg text-on-status-demo-bg border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">science</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Démonstration</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v0.0-modele</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Intoxication au monoxyde de carbone (CO)
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                ARS Occitanie · Modèle structurel réutilisable (SDIS, Urgences, DD SE)
+              </p>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Squelette de circuit de signalement et d&#39;enquête technique bâtimentaire ; aucun seuil ni délai sans document source.
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">3 modules squelettes</span>
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Couverture : 0 % source</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dupliquer</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Voir le gabarit</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- CARTE 4 : Rougeole -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="demonstration" data-search="rougeole signalement cvags cnr vaccination démonstration" class="fascicule-card lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-status-demo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-demo-bg text-on-status-demo-bg border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">science</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Démonstration</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v0.0-modele</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Rougeole — Signalement et gestion autour d&#39;un cas
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Gabarit prêt pour la saisie des logigrammes CVAGS / SpF / CNR dans le Studio sans code.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dupliquer</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Voir le gabarit</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- État vide si aucun résultat -->
+        <div id="empty-state" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Aucun fascicule ne correspond à ce filtre</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Réinitialisez la recherche ou importez un fichier JSON validé.</p>
+          <button id="reset-filters-btn" type="button" class="mt-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            Afficher tous les fascicules
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pied de page institutionnel -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Application 100 % locale · Aucune donnée nominative de patient · Sauvegarde IndexedDB + export JSON.
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" class="inline-flex items-center gap-1.5 text-light-primary hover:underline font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dictionary</span>
+            <span data-design-text-token="label-md">Glossaire (14 sigles)</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 text-light-primary hover:underline font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Paramètres ARS Occitanie</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('search-input-01');
+      const searchForm = document.getElementById('global-search-form');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.fascicule-card');
+      const emptyState = document.getElementById('empty-state');
+      const resultsCount = document.getElementById('results-count');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const tabs = document.querySelectorAll('[role="tab"]');
+
+      let activeFilter = 'tous';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const status = card.getAttribute('data-status');
+          const haystack = (card.getAttribute('data-search') || '') + ' ' + (card.textContent || '').toLowerCase();
+          const matchesFilter = activeFilter === 'tous' || status === activeFilter;
+          const matchesQuery = !query || haystack.includes(query);
+
+          if (matchesFilter && matchesQuery) {
+            card.removeAttribute('hidden');
+            visible++;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        resultsCount.textContent = visible + (visible > 1 ? ' fascicules affichés' : ' fascicule affiché');
+        if (visible === 0) {
+          emptyState.removeAttribute('hidden');
+        } else {
+          emptyState.setAttribute('hidden', '');
+        }
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.className = 'filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change';
+            } else {
+              c.className = 'filter-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterChips[0].click();
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.setAttribute('tabindex', selected ? '0' : '-1');
+            if (selected) {
+              t.className = 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change';
+            } else {
+              t.className = 'inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

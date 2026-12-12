@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boîte à outils — Courriels types (F6.5.1 à F6.5.3)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-valide': '#1B5E20',
+        'on-status-valide': '#FFFFFF',
+        'status-valide-bg': '#E2EFDA',
+        'on-status-valide-bg': '#103814',
+        'status-projet': '#8A4B00',
+        'on-status-projet': '#FFFFFF',
+        'status-projet-bg': '#FFF2CC',
+        'on-status-projet-bg': '#4A2800',
+        'status-demo': '#404945',
+        'on-status-demo': '#FFFFFF',
+        'status-demo-bg': '#E7E8E6',
+        'on-status-demo-bg': '#191C1B',
+        'lane-cvags': '#E2EFDA',
+        'on-lane-cvags': '#16381A',
+        'lane-ddse': '#FFF2CC',
+        'on-lane-ddse': '#4A2800',
+        'lane-labo': '#F9E6EC',
+        'on-lane-labo': '#4D172B',
+        'lane-cnr': '#F1DDF0',
+        'on-lane-cnr': '#431841',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#E1F6EB',
+        'light-secondary': '#50625B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0E4DA',
+        'light-on-secondary-container': '#152620',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#673831',
+        'light-on-tertiary-container': '#FFEDEA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#9ED1BD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Filigrane discret PROJET -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-10 flex items-center justify-center overflow-hidden opacity-5 select-none">
+      <span class="font-display text-display-md text-light-on-surface tracking-widest -rotate-12 scale-150">PROJET — NON VALIDÉ</span>
+    </div>
+
+    <!-- En-tête institutionnel -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <nav aria-label="Fil d&#39;Ariane" class="flex flex-wrap items-center gap-1.5">
+          <a href="../accueil/Accueil.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Accueil</span>
+          </a>
+          <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Boîte à outils</span>
+          <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Courriels types (F6.5.1 à F6.5.3)</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-status-projet -->
+          <span data-component-id="badge-status-projet" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-projet-bg text-on-status-projet-bg border border-light-outline-variant">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">PROJET</span>
+          </span>
+          <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Retour au logigramme</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bandeau titre -->
+    <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-3xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">BOÎTE À OUTILS · COURRIELS TYPES</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Modèles de courriels Fiche 6 (F6.5.1 à F6.5.3)
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Renseignez les champs de dossier sans donnée nominative de patient, puis copiez l&#39;objet ou le corps du courriel.
+          </p>
+        </div>
+
+        <div class="bg-light-error-container text-light-on-error-container border border-light-outline-variant rounded p-gutter-sm flex items-center gap-gutter-sm max-w-sm">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">privacy_tip</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Aucune donnée nominative : utilisez uniquement le N° SI-VSS et la référence du prélèvement.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenu principal : Champs dynamiques à gauche + Aperçu des 3 courriels à droite -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Champs dynamiques -->
+      <aside aria-label="Champs dynamiques du dossier" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md sticky top-20">
+        <div class="flex flex-col gap-1 border-b border-light-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Champs du dossier</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Les valeurs saisies mettent à jour les 3 modèles en direct.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">N° SI-VSS</span>
+            <input id="field-sivss" type="text" placeholder="ex. 2026-31-0418" class="rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Espèce et sérogroupe</span>
+            <input id="field-espece" type="text" placeholder="ex. L. pneumophila sg 1" class="rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Lieu de prélèvement</span>
+            <input id="field-lieu" type="text" placeholder="ex. Douche chambre 12 — EHPAD" class="rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Date de prélèvement</span>
+            <input id="field-date" type="text" placeholder="ex. 04/12/2026" class="rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Référence du prélèvement</span>
+            <input id="field-ref" type="text" placeholder="ex. ENV-31-2026-089" class="rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+
+        <div class="bg-status-projet-bg/50 border border-light-outline-variant rounded p-gutter-sm flex items-start gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-on-status-projet-bg shrink-0" aria-hidden="true">attach_file</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-status-projet-bg">
+            <strong>Limite mailto :</strong> la messagerie ne joint pas automatiquement les pièces jointes. Pensez à joindre le(s) formulaire(s) CNR.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Liste des 3 courriels types -->
+      <section aria-label="Modèles de courriels" class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+        <!-- Mél F6.5.1 -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">Mél F6.5.1</span>
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-lane-ddse text-on-lane-ddse font-label text-label-md">DD SE → IDE CVAGS</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bloc C2.3 · PJ : 2 formulaires CNR</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Vérification de la souche clinique</h2>
+            </div>
+          </header>
+
+          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OBJET</span>
+            <p class="font-body text-body-md text-light-on-surface">N° SI VSS — Signalement souche environnementale — Demande vérification souche clinique</p>
+          </div>
+
+          <pre id="body-f651" class="whitespace-pre-wrap font-body text-body-md text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">Dossier SI-VSS n° [à compléter]
+Bonjour,
+Suite à la mise en évidence d&#39;une souche environnementale, nous vous informons de l&#39;identification suivante :
+• Espèce et sérogroupe : [à compléter]
+• Lieu de prélèvement : [à compléter]
+• Date de prélèvement : [à compléter]
+Nous vous remercions de bien vouloir :
+- vérifier et nous informer en retour de la disponibilité d&#39;une souche clinique (espèce/sérogroupe) ;
+- dans le cas où les souches environnementale et clinique seraient de la même espèce et du même sérogroupe, nous retourner les 2 formulaires CNR ci-joints après avoir complété : la partie « renseignements épidémiologiques » de la fiche d&#39;envoi de la souche environnementale par le laboratoire ; les parties « ARS » et « Référence du/des cas » de la fiche de demande de comparaison de souche par l&#39;ARS.
+Nous nous chargerons de leurs envois aux destinataires concernés.
+Restant à votre disposition pour toute information complémentaire.
+Cordialement,</pre>
+
+          <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" data-copy="objet-1" class="copy-btn inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span>Copier objet</span>
+            </button>
+            <button type="button" data-copy="body-f651" class="copy-btn inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span>Copier corps</span>
+            </button>
+            <a href="mailto:?subject=N%C2%B0%20SI%20VSS%20%E2%80%94%20Signalement%20souche%20environnementale" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span>Ouvrir dans la messagerie</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Mél F6.5.2 -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">Mél F6.5.2</span>
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-lane-ddse text-on-lane-ddse font-label text-label-md">DD SE → IDE CVAGS</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bloc E1.2 · PJ : 1 formulaire CNR</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Vérification après exposition particulière</h2>
+            </div>
+          </header>
+
+          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OBJET</span>
+            <p class="font-body text-body-md text-light-on-surface">N° SI VSS — Exposition Terreau/VNI/apnée sommeil/eau atypique — Demande vérification souche clinique</p>
+          </div>
+
+          <pre id="body-f652" class="whitespace-pre-wrap font-body text-body-md text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">Dossier SI-VSS n° [à compléter]
+Bonjour,
+Dans le cadre du suivi du dossier en cours, une exposition à du terreau / appareil d&#39;apnée du sommeil / eaux atypiques a été relevée. Nous vous remercions de bien vouloir :
+- vérifier et nous informer en retour de la disponibilité d&#39;une souche clinique (espèce/sérogroupe) ;
+- nous retourner le formulaire CNR ci-joint après avoir complété la partie « renseignements épidémiologiques ». Nous nous chargerons de le fournir au laboratoire qui sera chargé de l&#39;envoyer au CNR.
+Restant à votre disposition pour toute information complémentaire.
+Cordialement,</pre>
+
+          <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" data-copy="body-f652" class="copy-btn inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span>Copier corps</span>
+            </button>
+            <a href="mailto:?subject=N%C2%B0%20SI%20VSS%20%E2%80%94%20Exposition%20particuli%C3%A8re" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span>Ouvrir dans la messagerie</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Mél F6.5.3 -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm">Mél F6.5.3</span>
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-lane-labo text-on-lane-labo font-label text-label-md">DD SE → Laboratoire</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bloc C3.5 · PJ : formulaire prérempli</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Demande au laboratoire d&#39;envoyer la souche environnementale</h2>
+            </div>
+          </header>
+
+          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OBJET</span>
+            <p class="font-body text-body-md text-light-on-surface">Envoi d&#39;une souche environnementale de légionelles au CNR</p>
+          </div>
+
+          <pre id="body-f653" class="whitespace-pre-wrap font-body text-body-md text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">Madame, Monsieur,
+Dans le cadre de l&#39;investigation menée par l&#39;ARS Occitanie, nous vous remercions de transmettre au Centre national de référence (CNR) des légionelles la souche environnementale isolée à partir du prélèvement référencé [référence du prélèvement].
+Nous vous invitons à compléter les rubriques qui vous concernent dans le formulaire prérempli joint à ce courriel, puis à joindre ce formulaire à l&#39;envoi de la souche.
+Une fois l&#39;envoi effectué, merci de nous confirmer la date d&#39;expédition par retour de courriel.
+Cordialement,</pre>
+
+          <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" data-copy="body-f653" class="copy-btn inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span>Copier corps</span>
+            </button>
+            <a href="mailto:?subject=Envoi%20souche%20environnementale%20CNR" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span>Ouvrir dans la messagerie</span>
+            </a>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const fSivss = document.getElementById('field-sivss');
+      const fEspece = document.getElementById('field-espece');
+      const fLieu = document.getElementById('field-lieu');
+      const fDate = document.getElementById('field-date');
+      const fRef = document.getElementById('field-ref');
+
+      function updateTemplates() {
+        const sivss = fSivss.value.trim() || '[à compléter]';
+        const espece = fEspece.value.trim() || '[à compléter]';
+        const lieu = fLieu.value.trim() || '[à compléter]';
+        const date = fDate.value.trim() || '[à compléter]';
+        const ref = fRef.value.trim() || '[référence du prélèvement]';
+
+        document.getElementById('body-f651').textContent =
+`Dossier SI-VSS n° ${sivss}
+Bonjour,
+Suite à la mise en évidence d'une souche environnementale, nous vous informons de l'identification suivante :
+• Espèce et sérogroupe : ${espece}
+• Lieu de prélèvement : ${lieu}
+• Date de prélèvement : ${date}
+Nous vous remercions de bien vouloir :
+- vérifier et nous informer en retour de la disponibilité d'une souche clinique (espèce/sérogroupe) ;
+- dans le cas où les souches environnementale et clinique seraient de la même espèce et du même sérogroupe, nous retourner les 2 formulaires CNR ci-joints après avoir complété : la partie « renseignements épidémiologiques » de la fiche d'envoi de la souche environnementale par le laboratoire ; les parties « ARS » et « Référence du/des cas » de la fiche de demande de comparaison de souche par l'ARS.
+Nous nous chargerons de leurs envois aux destinataires concernés.
+Restant à votre disposition pour toute information complémentaire.
+Cordialement,`;
+
+        document.getElementById('body-f652').textContent =
+`Dossier SI-VSS n° ${sivss}
+Bonjour,
+Dans le cadre du suivi du dossier en cours, une exposition à du terreau / appareil d'apnée du sommeil / eaux atypiques a été relevée. Nous vous remercions de bien vouloir :
+- vérifier et nous informer en retour de la disponibilité d'une souche clinique (espèce/sérogroupe) ;
+- nous retourner le formulaire CNR ci-joint après avoir complété la partie « renseignements épidémiologiques ». Nous nous chargerons de le fournir au laboratoire qui sera chargé de l'envoyer au CNR.
+Restant à votre disposition pour toute information complémentaire.
+Cordialement,`;
+
+        document.getElementById('body-f653').textContent =
+`Madame, Monsieur,
+Dans le cadre de l'investigation menée par l'ARS Occitanie, nous vous remercions de transmettre au Centre national de référence (CNR) des légionelles la souche environnementale isolée à partir du prélèvement référencé ${ref}.
+Nous vous invitons à compléter les rubriques qui vous concernent dans le formulaire prérempli joint à ce courriel, puis à joindre ce formulaire à l'envoi de la souche.
+Une fois l'envoi effectué, merci de nous confirmer la date d'expédition par retour de courriel.
+Cordialement,`;
+      }
+
+      [fSivss, fEspece, fLieu, fDate, fRef].forEach((el) => el.addEventListener('input', updateTemplates));
+    })();
+  </script>
+
+
+</body></html>

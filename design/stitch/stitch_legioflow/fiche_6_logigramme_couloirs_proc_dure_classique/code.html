@@ -1,0 +1,761 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche 6 — Logigramme à couloirs (Procédure classique)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-valide': '#1B5E20',
+        'on-status-valide': '#FFFFFF',
+        'status-valide-bg': '#E2EFDA',
+        'on-status-valide-bg': '#103814',
+        'status-projet': '#8A4B00',
+        'on-status-projet': '#FFFFFF',
+        'status-projet-bg': '#FFF2CC',
+        'on-status-projet-bg': '#4A2800',
+        'status-demo': '#404945',
+        'on-status-demo': '#FFFFFF',
+        'status-demo-bg': '#E7E8E6',
+        'on-status-demo-bg': '#191C1B',
+        'lane-cvags': '#E2EFDA',
+        'on-lane-cvags': '#16381A',
+        'lane-ddse': '#FFF2CC',
+        'on-lane-ddse': '#4A2800',
+        'lane-labo': '#F9E6EC',
+        'on-lane-labo': '#4D172B',
+        'lane-cnr': '#F1DDF0',
+        'on-lane-cnr': '#431841',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#E1F6EB',
+        'light-secondary': '#50625B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0E4DA',
+        'light-on-secondary-container': '#152620',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#673831',
+        'light-on-tertiary-container': '#FFEDEA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#9ED1BD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Filigrane discret PROJET (statut != valide) -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-10 flex items-center justify-center overflow-hidden opacity-5 select-none">
+      <span class="font-display text-display-md text-light-on-surface tracking-widest -rotate-12 scale-150">PROJET — NON VALIDÉ</span>
+    </div>
+
+    <!-- En-tête institutionnel + Fil d'Ariane + Statut -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Fil d'Ariane persistant -->
+        <nav aria-label="Fil d&#39;Ariane" class="flex flex-wrap items-center gap-1.5">
+          <a href="../accueil/Accueil.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Accueil</span>
+          </a>
+          <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Procédure Légionellose</span>
+          <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Fiche 6 — Comparaison des souches</span>
+        </nav>
+
+        <!-- Barre d'état du fascicule -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-status-projet -->
+          <span data-component-id="badge-status-projet" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-projet-bg text-on-status-projet-bg border border-light-outline-variant">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">PROJET</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v0.1-projet · 12/12/2026</span>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Procédure écrite intégrale</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bandeau Fiche 6 + Variantes + Acteurs cités -->
+    <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs max-w-3xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">
+              FICHE 6 / ARS OCCITANIE
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              De l&#39;obtention des souches à la communication du résultat
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Cliquez sur un bloc du logigramme pour ouvrir le passage correspondant de la procédure écrite et accéder aux courriels ou formulaires CNR.
+            </p>
+          </div>
+
+          <!-- Onglets de variantes -->
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Variantes de la Fiche 6" class="inline-flex items-center p-1 rounded bg-light-surface-container border border-light-outline-variant gap-1">
+              <button role="tab" id="tab-classique" aria-selected="true" tabindex="0" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Procédure classique</span>
+              </button>
+              <button role="tab" id="tab-particuliere" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychiatry</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Expositions particulières</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acteurs cités hors couloir + Barre d'outils « Je suis… » -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Acteurs cités hors couloir :</span>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Santé publique France (SpF)</span>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Exploitant</span>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Autre ARS</span>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">BAL Alerte</span>
+            <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">BAL DD SE</span>
+          </div>
+
+          <!-- Filtre clé transverse : « Je suis… » -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label for="role-filter" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">person_pin</span>
+              <span>Je suis…</span>
+            </label>
+            <select id="role-filter" class="rounded bg-light-surface-container-lowest border border-light-outline-variant py-1.5 pl-3 pr-8 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="all">Tous les acteurs (vue complète)</option>
+              <option value="cvags">CVAGS / IDE (ARS interne)</option>
+              <option value="ddse">DD SE (ARS interne)</option>
+              <option value="labo">Laboratoire environnemental (Externe)</option>
+              <option value="cnr">CNR Lyon (Externe)</option>
+            </select>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Imprimer A4</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone principale : Logigramme à couloirs + Tiroir latéral -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Colonne Logigramme (8/12 sur grand écran quand tiroir ouvert) -->
+      <section id="flowchart-panel" aria-label="Logigramme à couloirs — Procédure classique" class="xl:col-span-8 flex flex-col gap-gutter-md min-w-0">
+
+        <!-- Bannière « Mes actions dans l'ordre » (visible quand un rôle est filtré) -->
+        <div id="role-summary-bar" hidden class="bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">checklist</span>
+            <span id="role-summary-text" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+          </div>
+          <button id="reset-role-btn" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md">
+            Tout afficher
+          </button>
+        </div>
+
+        <!-- Conteneur scrollable horizontalement du logigramme -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto relative">
+          <div id="swimlane-canvas" class="min-w-[820px] relative">
+
+            <!-- Calque SVG des flèches orthogonales -->
+            <svg id="flow-arrows" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-10"></svg>
+
+            <!-- En-tête des 4 couloirs -->
+            <div class="grid grid-cols-4 border-b border-light-outline-variant sticky top-0 z-20">
+              <div class="bg-lane-cvags text-on-lane-cvags p-gutter-md border-r border-light-outline-variant flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm">ARS INTERNE</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">CVAGS / IDE</span>
+              </div>
+              <div class="bg-lane-ddse text-on-lane-ddse p-gutter-md border-r border-light-outline-variant flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm">ARS INTERNE</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">DD SE</span>
+              </div>
+              <div class="bg-lane-labo text-on-lane-labo p-gutter-md border-r border-light-outline-variant flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm">EXTERNE</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Labo environnemental</span>
+              </div>
+              <div class="bg-lane-cnr text-on-lane-cnr p-gutter-md flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm">EXTERNE</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">CNR (Lyon)</span>
+              </div>
+            </div>
+
+            <!-- LIGNE 1 : Obtention de la souche clinique -->
+            <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-1.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary text-light-on-primary tabular-nums">1</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Obtention de la souche clinique</span>
+            </div>
+            <div class="grid grid-cols-4 border-b border-light-outline-variant relative z-20">
+              <!-- Couloir CVAGS -->
+              <div class="p-gutter-md border-r border-light-outline-variant flex flex-col gap-gutter-md bg-lane-cvags/20">
+                <button type="button" data-node="C1.1" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C1.1</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p1</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vérifier la réalisation d&#39;un prélèvement clinique</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Se renseigner auprès du clinicien / signalant ; demander la mise en culture.</span>
+                </button>
+
+                <button type="button" data-node="C1.2" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C1.2 · Condition</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p2</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Si souche disponible</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vérifier auprès du laboratoire l&#39;envoi de la souche au CNR.</span>
+                </button>
+
+                <button type="button" data-node="C1.3" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C1.3 · Condition</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p2</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Si souche non disponible</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Demander l&#39;envoi du prélèvement au CNR (cas groupés, nosocomial/EHPAD, antigénurie +).</span>
+                </button>
+
+                <button type="button" data-node="C1.4" data-lane="cvags" class="flow-node text-left bg-status-projet-bg/50 border border-dashed border-light-outline hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-status-projet-bg text-on-status-projet-bg font-label text-label-sm">À VALIDER</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p3</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Information SpF</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Réceptionner l&#39;info SpF sur la souche clinique reçue/isolée au CNR.</span>
+                </button>
+              </div>
+              <div class="p-gutter-md border-r border-light-outline-variant bg-lane-ddse/15"></div>
+              <div class="p-gutter-md border-r border-light-outline-variant bg-lane-labo/15"></div>
+              <div class="p-gutter-md bg-lane-cnr/15"></div>
+            </div>
+
+            <!-- LIGNE 2 : Obtention de la souche environnementale -->
+            <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-1.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary text-light-on-primary tabular-nums">2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Obtention de la souche environnementale</span>
+            </div>
+            <div class="grid grid-cols-4 border-b border-light-outline-variant relative z-20">
+              <div class="p-gutter-md border-r border-light-outline-variant bg-lane-cvags/20"></div>
+              <!-- Couloir DD SE -->
+              <div class="p-gutter-md border-r border-light-outline-variant flex flex-col gap-gutter-md bg-lane-ddse/15">
+                <button type="button" data-node="C2.1" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C2.1 · Condition</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p5</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Si analyse environnementale</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Demander à l&#39;exploitant la conservation des souches 3 mois si dépassement de seuils.</span>
+                </button>
+
+                <button type="button" data-node="C2.2" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C2.2 · Bifurcation</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p5</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Si souche environnementale disponible</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Orientation selon le domicile du cas (Occitanie / hors Occitanie).</span>
+                </button>
+
+                <button type="button" data-node="C2.3" data-lane="ddse" class="flow-node active-node text-left bg-light-surface-container-lowest border-2 border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">C2.3 · Sélectionné</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary underline">p5 · mél F6.5.1</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cas domicilié en Occitanie</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Saisir l&#39;IDE CVAGS par mél F6.5.1 (espèce et sérogroupe).</span>
+                </button>
+
+                <button type="button" data-node="C2.4" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C2.4</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p5</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cas domicilié hors Occitanie</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Contacter l&#39;autre ARS pour obtenir les données cliniques et se caler.</span>
+                </button>
+              </div>
+              <div class="p-gutter-md border-r border-light-outline-variant bg-lane-labo/15"></div>
+              <div class="p-gutter-md bg-lane-cnr/15"></div>
+            </div>
+
+            <!-- LIGNE 3 : Concordance et demande de comparaison de souches -->
+            <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-1.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary text-light-on-primary tabular-nums">3</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Concordance et demande de comparaison de souches</span>
+            </div>
+            <div class="grid grid-cols-4 border-b border-light-outline-variant relative z-20">
+              <!-- Couloir CVAGS -->
+              <div class="p-gutter-md border-r border-light-outline-variant flex flex-col gap-gutter-md bg-lane-cvags/20">
+                <button type="button" data-node="C3.1" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.1</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p4</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vérifier la souche clinique</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Récupérer la référence CNR de la souche clinique auprès de SpF.</span>
+                </button>
+
+                <button type="button" data-node="C3.2" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.2</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary underline">p4 · formulaires</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Préremplir les 2 formulaires CNR</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Si même espèce / sérogroupe : renseigner les parties CVAGS.</span>
+                </button>
+
+                <button type="button" data-node="C3.3" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.3</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p4</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Transmettre à la DD SE</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Envoyer les 2 formulaires préremplis à la DD SE.</span>
+                </button>
+              </div>
+
+              <!-- Couloir DD SE -->
+              <div class="p-gutter-md border-r border-light-outline-variant flex flex-col gap-gutter-md bg-lane-ddse/15">
+                <button type="button" data-node="C3.4" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.4</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary underline">p6 · formulaires</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Finaliser les 2 formulaires CNR</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Renseigner les parties « prélèvements environnementaux ».</span>
+                </button>
+
+                <button type="button" data-node="C3.5" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.5</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary underline">p6 · mél F6.5.3</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Demander l&#39;envoi au labo</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Fournir le formulaire (mél F6.5.3) et demander confirmation d&#39;envoi.</span>
+                </button>
+
+                <button type="button" data-node="C3.6" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.6</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p6</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Envoyer la demande au CNR</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Copie obligatoire : SpF, BAL Alerte et BAL DD SE.</span>
+                </button>
+              </div>
+
+              <!-- Couloir Labo -->
+              <div class="p-gutter-md border-r border-light-outline-variant flex flex-col justify-center gap-gutter-md bg-lane-labo/15">
+                <button type="button" data-node="C3.7" data-lane="labo" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.7</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p6</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Envoie la souche au CNR</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Avec le formulaire CNR complété ; confirme la date d&#39;expédition.</span>
+                </button>
+              </div>
+
+              <!-- Couloir CNR -->
+              <div class="p-gutter-md flex flex-col justify-center gap-gutter-md bg-lane-cnr/15">
+                <button type="button" data-node="C3.8" data-lane="cnr" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.8</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Compare les souches</span>
+                </button>
+
+                <button type="button" data-node="C3.9" data-lane="cnr" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C3.9</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p6</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Transmet via Bluefiles</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Courriers réponses envoyés aux adresses mél du formulaire.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- LIGNE 4 : Réception du résultat -->
+            <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-1.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary text-light-on-primary tabular-nums">4</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Réception du résultat</span>
+            </div>
+            <div class="grid grid-cols-4 relative z-20">
+              <div class="p-gutter-md border-r border-light-outline-variant bg-lane-cvags/20 flex flex-col gap-gutter-sm">
+                <button type="button" data-node="C4.1" data-lane="cvags" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C4.1</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p7</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Recevoir et informer la DD SE</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Relayer si la DD SE n&#39;en a pas été destinataire.</span>
+                </button>
+              </div>
+
+              <div class="p-gutter-md border-r border-light-outline-variant bg-lane-ddse/15 flex flex-col gap-gutter-sm">
+                <button type="button" data-node="C4.2" data-lane="ddse" class="flow-node text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C4.2</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">p7</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Recevoir le résultat</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Par le CNR (Bluefiles) ou par la CVAGS.</span>
+                </button>
+              </div>
+
+              <!-- Encart transverse CVAGS + DD SE sur les 2 colonnes suivantes ou en note -->
+              <div class="col-span-2 p-gutter-md bg-light-surface-container-low flex items-center">
+                <button type="button" data-node="C4.3" data-lane="cvags,ddse" class="flow-node w-full text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded p-gutter-md flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-1">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">C4.3 · CVAGS + DD SE</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary underline">p8 · Phase III</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Si demande écrite de communication du résultat</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Échange préalable DD SE ↔ CVAGS. Occulter les mentions protégées (vie privée, secret médical). Reprendre les termes du CNR.</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Boutons de pied de page du logigramme -->
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">euro</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">↗ Financement (Étape 5)</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">↗ Exemple fiche CNR — comparaison</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">↗ Exemple fiche CNR — envoi souche</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TIROIR LATÉRAL : Procédure écrite intégrale liée au bloc sélectionné -->
+      <aside id="procedure-drawer" aria-label="Détail de la procédure écrite" class="xl:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md sticky top-20">
+        <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span id="drawer-node-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Bloc C2.3 · Paragraphe p5</span>
+            <h2 id="drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+              Cas domicilié en Occitanie
+            </h2>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button id="close-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer le tiroir de procédure écrite" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Colonnes Qui et Outils -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">QUI</span>
+            <span id="drawer-qui" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">DD SE</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OUTILS</span>
+            <span id="drawer-outils" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Mél F6.5.1</span>
+          </div>
+        </div>
+
+        <!-- Étape & Paragraphe surligné -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span id="drawer-step" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+            S2 — Obtention de la souche environnementale
+          </span>
+          <div class="bg-status-projet-bg/40 border border-light-primary rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span id="drawer-para-id" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Paragraphe p5 (surligné)</span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-status-valide-bg text-on-status-valide-bg font-label text-label-sm">Source</span>
+            </div>
+            <p id="drawer-para-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Analyse demandée dans le cadre de l&#39;enquête environnementale : préciser à l&#39;exploitant de demander au laboratoire de conserver les souches 3 mois si détection supérieure aux seuils. Si souche disponible : cas domicilié en Occitanie → informer l&#39;IDE CVAGS de l&#39;espèce/sérogroupe et demander la vérification d&#39;une souche clinique (mél F6.5.1) ; cas domicilié hors Occitanie avec exposition en Occitanie → contacter l&#39;ARS ayant transmis le signalement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Boutons contextuels vers courriels et formulaires -->
+        <div id="drawer-actions" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Actions associées à ce bloc</span>
+          <button id="drawer-mail-btn" type="button" class="w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span id="drawer-mail-label" data-design-text-token="label-lg" class="font-label text-label-lg">Ouvrir le mél type F6.5.1</span>
+            </span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </button>
+          <button type="button" class="w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Voir les 2 formulaires CNR annotés</span>
+            </span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const nodeDetails = {
+        "C1.1": { badge: "Bloc C1.1 · Paragraphe p1", title: "Vérifier la réalisation d'un prélèvement clinique", qui: "CVAGS (IDE)", outils: "Téléphone / Clinicien", step: "S1 — Obtention de la souche clinique", para: "p1", text: "Se renseigner auprès du médecin clinicien/signalant si un prélèvement respiratoire bas a été effectué ; le demander pour mise en culture.", mail: null },
+        "C1.2": { badge: "Bloc C1.2 · Paragraphe p2", title: "Si souche disponible", qui: "CVAGS (IDE)", outils: "Laboratoire bactério", step: "S1 — Obtention de la souche clinique", para: "p2", text: "Souche clinique disponible (culture positive) : contacter le laboratoire de bactériologie pour vérifier l'envoi de la souche au CNR pour typage.", mail: null },
+        "C1.3": { badge: "Bloc C1.3 · Paragraphe p2", title: "Si souche non disponible", qui: "CVAGS (IDE)", outils: "CNR Lyon", step: "S1 — Obtention de la souche clinique", para: "p2", text: "Souche non disponible (culture négative) : demander l'envoi du prélèvement au CNR (culture, co-culture amibienne, typage) en cas de suspicion de cas groupés, de cas nosocomial/EHPAD ou d'antigénurie positive.", mail: null },
+        "C1.4": { badge: "Bloc C1.4 · Paragraphe p3 (À valider)", title: "Information SpF", qui: "CVAGS (IDE)", outils: "Retour SpF", step: "S1 — Obtention de la souche clinique", para: "p3", text: "Réceptionner l'information de SpF sur la réception ou l'isolement d'une souche clinique au CNR (le CNR fait un retour à SpF). Note : présent dans le texte écrit, absent du logigramme source.", mail: null },
+        "C2.1": { badge: "Bloc C2.1 · Paragraphe p5", title: "Si analyse environnementale", qui: "DD SE", outils: "Exploitant / Labo", step: "S2 — Obtention de la souche environnementale", para: "p5", text: "Analyse demandée dans le cadre de l'enquête environnementale : préciser à l'exploitant de demander au laboratoire de conserver les souches 3 mois si détection supérieure aux seuils.", mail: null },
+        "C2.2": { badge: "Bloc C2.2 · Paragraphe p5", title: "Si souche environnementale disponible", qui: "DD SE", outils: "SI-VSS", step: "S2 — Obtention de la souche environnementale", para: "p5", text: "Point de bifurcation selon le domicile du cas : domicilié en Occitanie (C2.3) ou domicilié hors Occitanie avec exposition en Occitanie (C2.4).", mail: null },
+        "C2.3": { badge: "Bloc C2.3 · Paragraphe p5", title: "Cas domicilié en Occitanie", qui: "DD SE", outils: "Mél F6.5.1", step: "S2 — Obtention de la souche environnementale", para: "p5", text: "Analyse demandée dans le cadre de l'enquête environnementale : préciser à l'exploitant de demander au laboratoire de conserver les souches 3 mois si détection supérieure aux seuils. Si souche disponible : cas domicilié en Occitanie → informer l'IDE CVAGS de l'espèce/sérogroupe et demander la vérification d'une souche clinique (mél F6.5.1).", mail: "Ouvrir le mél type F6.5.1" },
+        "C2.4": { badge: "Bloc C2.4 · Paragraphe p5", title: "Cas domicilié hors Occitanie", qui: "DD SE", outils: "Autre ARS", step: "S2 — Obtention de la souche environnementale", para: "p5", text: "Cas domicilié hors Occitanie avec exposition en Occitanie → contacter l'ARS ayant transmis le signalement pour obtenir les données cliniques et se caler pour la comparaison de souches.", mail: null },
+        "C3.1": { badge: "Bloc C3.1 · Paragraphe p4", title: "Vérifier la souche clinique", qui: "CVAGS (IDE)", outils: "SpF / Lien CNR", step: "S1 — Obtention de la souche clinique", para: "p4", text: "À la demande de la DD SE, en cas de souche environnementale disponible : vérifier si souche clinique disponible, se renseigner sur l'espèce/sérogroupe ; récupérer la référence CNR auprès de SpF.", mail: null },
+        "C3.2": { badge: "Bloc C3.2 · Paragraphe p4", title: "Préremplir les 2 formulaires CNR", qui: "CVAGS (IDE)", outils: "Formulaires CNR", step: "S1 — Obtention de la souche clinique", para: "p4", text: "Si souche clinique et environnementale de même espèce et même sérogroupe : pré-remplir les parties CVAGS des 2 formulaires CNR (cf. exemple de remplissage).", mail: null },
+        "C3.3": { badge: "Bloc C3.3 · Paragraphe p4", title: "Transmettre les formulaires à la DD SE", qui: "CVAGS (IDE)", outils: "Messagerie interne", step: "S1 — Obtention de la souche clinique", para: "p4", text: "Envoyer les 2 formulaires CNR pré-remplis à la DD SE pour finalisation de la partie prélèvements environnementaux.", mail: null },
+        "C3.4": { badge: "Bloc C3.4 · Paragraphe p6", title: "Finaliser les 2 formulaires CNR", qui: "DD SE", outils: "Formulaires CNR", step: "S3 — Demande de comparaison de souches", para: "p6", text: "Condition : souche clinique et environnementale de même espèce et même sérogroupe. Compléter la partie « prélèvements environnementaux » du formulaire CNR de demande de comparaison.", mail: null },
+        "C3.5": { badge: "Bloc C3.5 · Paragraphe p6", title: "Demander l'envoi de la souche au CNR", qui: "DD SE", outils: "Mél F6.5.3", step: "S3 — Demande de comparaison de souches", para: "p6", text: "Demander au laboratoire d'envoyer la souche au CNR avec le formulaire (fournir la fiche préremplie par la CVAGS via mél F6.5.3) et demander confirmation d'envoi.", mail: "Ouvrir le mél type F6.5.3" },
+        "C3.6": { badge: "Bloc C3.6 · Paragraphe p6", title: "Envoyer la demande au CNR", qui: "DD SE", outils: "Mél + copies", step: "S3 — Demande de comparaison de souches", para: "p6", text: "Envoyer au CNR par mél la demande de comparaison de souches avec copie à SpF, BAL Alerte et BAL DD SE.", mail: null },
+        "C3.7": { badge: "Bloc C3.7 · Paragraphe p6", title: "Envoie la souche au CNR", qui: "Labo environnemental", outils: "Formulaire CNR", step: "S3 — Demande de comparaison de souches", para: "p6", text: "Le laboratoire environnemental envoie la souche environnementale à température ambiante au CNR avec le formulaire CNR et confirme la date d'expédition.", mail: null },
+        "C3.8": { badge: "Bloc C3.8 · Traitement CNR", title: "Compare les souches", qui: "CNR Lyon", outils: "Typage moléculaire", step: "S3 — Demande de comparaison de souches", para: "—", text: "Le Centre national de référence des légionelles réalise le typage et la comparaison des souches cliniques et environnementales.", mail: null },
+        "C3.9": { badge: "Bloc C3.9 · Paragraphe p6", title: "Transmet les résultats via Bluefiles", qui: "CNR Lyon", outils: "Bluefiles", step: "S3 — Demande de comparaison de souches", para: "p6", text: "Le CNR envoie ses courriers réponses via Bluefiles aux adresses mél indiquées dans le formulaire (CVAGS, DD SE, BAL service SE, BAL Alerte).", mail: null },
+        "C4.1": { badge: "Bloc C4.1 · Paragraphe p7", title: "Recevoir et informer la DD SE", qui: "CVAGS", outils: "Bluefiles", step: "S4 — Résultat de comparaison", para: "p7", text: "À réception du résultat, la CVAGS en informe la DD SE si celle-ci n'en a pas été destinataire.", mail: null },
+        "C4.2": { badge: "Bloc C4.2 · Paragraphe p7", title: "Recevoir le résultat", qui: "DD SE", outils: "Bluefiles / CVAGS", step: "S4 — Résultat de comparaison", para: "p7", text: "La DD SE reçoit le résultat directement par le CNR ou par relais de la CVAGS.", mail: null },
+        "C4.3": { badge: "Bloc C4.3 · Paragraphe p8", title: "Si demande écrite de communication du résultat", qui: "CVAGS + DD SE", outils: "Phase III", step: "S4 — Résultat de comparaison", para: "p8", text: "Si demande écrite de communication du résultat : communication après occultation des mentions pouvant porter atteinte à la vie privée et au secret médical, en reprenant les termes du CNR (cf. phase III). Échange préalable DD SE ↔ CVAGS.", mail: null }
+      };
+
+      const flowNodes = document.querySelectorAll('.flow-node');
+      const drawer = document.getElementById('procedure-drawer');
+      const closeBtn = document.getElementById('close-drawer-btn');
+      const roleSelect = document.getElementById('role-filter');
+      const roleSummaryBar = document.getElementById('role-summary-bar');
+      const roleSummaryText = document.getElementById('role-summary-text');
+      const resetRoleBtn = document.getElementById('reset-role-btn');
+
+      flowNodes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-node');
+          const data = nodeDetails[id];
+          if (!data) return;
+
+          flowNodes.forEach((n) => {
+            n.classList.remove('border-2', 'border-light-primary');
+            n.classList.add('border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant');
+          btn.classList.add('border-2', 'border-light-primary');
+
+          document.getElementById('drawer-node-badge').textContent = data.badge;
+          document.getElementById('drawer-title').textContent = data.title;
+          document.getElementById('drawer-qui').textContent = data.qui;
+          document.getElementById('drawer-outils').textContent = data.outils;
+          document.getElementById('drawer-step').textContent = data.step;
+          document.getElementById('drawer-para-id').textContent = 'Paragraphe ' + data.para + ' (surligné)';
+          document.getElementById('drawer-para-text').textContent = data.text;
+
+          const mailBtn = document.getElementById('drawer-mail-btn');
+          const mailLabel = document.getElementById('drawer-mail-label');
+          if (data.mail) {
+            mailBtn.removeAttribute('hidden');
+            mailLabel.textContent = data.mail;
+          } else {
+            mailBtn.setAttribute('hidden', '');
+          }
+          drawer.removeAttribute('hidden');
+        });
+      });
+
+      closeBtn.addEventListener('click', () => {
+        drawer.setAttribute('hidden', '');
+      });
+
+      function applyRoleFilter() {
+        const role = roleSelect.value;
+        let count = 0;
+        const labels = {
+          cvags: 'CVAGS / IDE',
+          ddse: 'DD SE',
+          labo: 'Laboratoire environnemental',
+          cnr: 'CNR Lyon'
+        };
+
+        flowNodes.forEach((n) => {
+          const lanes = (n.getAttribute('data-lane') || '').split(',');
+          if (role === 'all' || lanes.includes(role)) {
+            n.classList.remove('opacity-35');
+            count++;
+          } else {
+            n.classList.add('opacity-35');
+          }
+        });
+
+        if (role === 'all') {
+          roleSummaryBar.setAttribute('hidden', '');
+        } else {
+          roleSummaryBar.removeAttribute('hidden');
+          roleSummaryText.textContent = 'Filtre « Je suis ' + labels[role] + ' » : ' + count + ' actions à réaliser dans l\'ordre.';
+        }
+      }
+
+      roleSelect.addEventListener('change', applyRoleFilter);
+      resetRoleBtn.addEventListener('click', () => {
+        roleSelect.value = 'all';
+        applyRoleFilter();
+      });
+
+      // Dessin des flèches orthogonales SVG entre les blocs
+      const edges = [
+        ['C1.1', 'C1.2'], ['C1.1', 'C1.3'],
+        ['C2.1', 'C2.2'], ['C2.2', 'C2.3'], ['C2.2', 'C2.4'],
+        ['C2.3', 'C3.1'], ['C3.1', 'C3.2'], ['C3.2', 'C3.3'],
+        ['C3.3', 'C3.4'], ['C3.4', 'C3.5'], ['C3.4', 'C3.6'],
+        ['C3.5', 'C3.7'], ['C3.7', 'C3.8'], ['C3.6', 'C3.8'],
+        ['C3.8', 'C3.9'], ['C3.9', 'C4.1'], ['C3.9', 'C4.2'],
+        ['C4.1', 'C4.2']
+      ];
+
+      function drawArrows() {
+        const canvas = document.getElementById('swimlane-canvas');
+        const svg = document.getElementById('flow-arrows');
+        if (!canvas || !svg) return;
+        const cRect = canvas.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
+
+        let paths = `<defs><marker id="arrowhead" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#50625B" /></marker></defs>`;
+        edges.forEach(([fromId, toId]) => {
+          const fromEl = canvas.querySelector(`[data-node="${fromId}"]`);
+          const toEl = canvas.querySelector(`[data-node="${toId}"]`);
+          if (!fromEl || !toEl) return;
+          const f = fromEl.getBoundingClientRect();
+          const t = toEl.getBoundingClientRect();
+
+          const x1 = f.left + f.width / 2 - cRect.left;
+          const y1 = f.bottom - cRect.top;
+          const x2 = t.left + t.width / 2 - cRect.left;
+          const y2 = t.top - cRect.top;
+
+          let d = '';
+          if (Math.abs(x1 - x2) < 8) {
+            d = `M ${x1} ${y1} L ${x2} ${y2 - 2}`;
+          } else {
+            const midY = y1 + (y2 - y1) / 2;
+            d = `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2 - 2}`;
+          }
+          paths += `<path d="${d}" fill="none" stroke="#50625B" stroke-width="1.5" marker-end="url(#arrowhead)" opacity="0.65" />`;
+        });
+        svg.innerHTML = paths;
+      }
+
+      window.addEventListener('load', drawArrows);
+      window.addEventListener('resize', drawArrows);
+      setTimeout(drawArrows, 100);
+    })();
+  </script>
+
+
+</body></html>

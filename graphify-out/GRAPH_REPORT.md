@@ -1,14 +1,19 @@
 # Graph Report - 2-LegioFlow  (2026-12-12)
 
 ## Corpus Check
-- 4 files · ~7,415 words
+- 6 files · ~7,497 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 2 file(s) not represented in the graph (top: (none) 1, .example 1)
+- Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
 ## Summary
-- 53 nodes · 50 edges · 7 communities (6 shown, 1 thin omitted)
+- 63 nodes · 58 edges · 9 communities (7 shown, 2 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `bd260bb5`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - SPECS v2 — Application de fascicules interactifs de santé publique
@@ -18,18 +23,19 @@
 - Charte IA — règles du projet
 - 5. Modèle de données
 - 9. Boîte à outils : courriels types et formulaires
+- hooks
 
 ## God Nodes (most connected - your core abstractions)
 1. `SPECS v2 — Application de fascicules interactifs de santé publique` - 20 edges
 2. `6. Moteur de logigramme à couloirs` - 8 edges
-3. `SocleTest` - 5 edges
-4. `Charte IA — règles du projet` - 4 edges
-5. `8. Contenu du projet pilote` - 4 edges
-6. `8.1 Module C — Fiche 6 : Comparaison des souches cliniques et environnementales` - 4 edges
-7. `5. Modèle de données` - 3 edges
-8. `9. Boîte à outils : courriels types et formulaires` - 3 edges
-9. `Test de socle — vérifie les garanties de base du dépôt. Créé depuis VibeShield…` - 1 edges
-10. `Le projet` - 1 edges
+3. `hooks` - 6 edges
+4. `SocleTest` - 5 edges
+5. `8.1 Module C — Fiche 6 : Comparaison des souches cliniques et environnementales` - 4 edges
+6. `8. Contenu du projet pilote` - 4 edges
+7. `Charte IA — règles du projet` - 4 edges
+8. `repos` - 3 edges
+9. `5. Modèle de données` - 3 edges
+10. `9. Boîte à outils : courriels types et formulaires` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -37,7 +43,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (7 total, 1 thin omitted)
+## Communities (9 total, 2 thin omitted)
 
 ### Community 0 - "SPECS v2 — Application de fascicules interactifs de santé publique"
 Cohesion: 0.12
@@ -63,17 +69,21 @@ Nodes (3): 5.1 Types (TypeScript, à valider avec Zod), 5.2 Extrait d'exemple, 5
 Cohesion: 0.67
 Nodes (3): 9.1 Bibliothèque de courriels types, 9.2 Visionneuse de formulaires annotés, 9. Boîte à outils : courriels types et formulaires
 
+### Community 7 - "hooks"
+Cohesion: 0.22
+Nodes (8): entry, id, language, name, pass_filenames, repos, hooks, repo
+
 ## Knowledge Gaps
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `SPECS v2 — Application de fascicules interactifs de santé publique` connect `SPECS v2 — Application de fascicules interactifs de santé publique` to `6. Moteur de logigramme à couloirs`, `8.1 Module C — Fiche 6 : Comparaison des souches cliniques et environnementales`, `5. Modèle de données`, `9. Boîte à outils : courriels types et formulaires`?**
-  _High betweenness centrality (0.461) - this node is a cross-community bridge._
+  _High betweenness centrality (0.323) - this node is a cross-community bridge._
 - **Should `SPECS v2 — Application de fascicules interactifs de santé publique` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
 - **Why does `6. Moteur de logigramme à couloirs` connect `6. Moteur de logigramme à couloirs` to `SPECS v2 — Application de fascicules interactifs de santé publique`?**
-  _High betweenness centrality (0.174) - this node is a cross-community bridge._
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
 - **Why does `8. Contenu du projet pilote` connect `8.1 Module C — Fiche 6 : Comparaison des souches cliniques et environnementales` to `SPECS v2 — Application de fascicules interactifs de santé publique`?**
-  _High betweenness centrality (0.147) - this node is a cross-community bridge._
+  _High betweenness centrality (0.103) - this node is a cross-community bridge._

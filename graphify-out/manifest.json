@@ -28,5 +28,17 @@
     "seen": 1797086146.8144798,
     "ast_hash": "97bae2218e4d06e462e964aa5261a1dc",
     "semantic_hash": ""
+  },
+  ".pre-commit-config.yaml": {
+    "mtime": 1797087213.2496371,
+    "seen": 1797087251.8820639,
+    "ast_hash": "1d2b122231c18bbe7774085dbccefaf7",
+    "semantic_hash": ""
+  },
+  "SPECS.md": {
+    "mtime": 1797086572.9818354,
+    "seen": 1797087251.8820748,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
   }
 }

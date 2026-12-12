@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche 6 — Procédure écrite intégrale</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-valide': '#1B5E20',
+        'on-status-valide': '#FFFFFF',
+        'status-valide-bg': '#E2EFDA',
+        'on-status-valide-bg': '#103814',
+        'status-projet': '#8A4B00',
+        'on-status-projet': '#FFFFFF',
+        'status-projet-bg': '#FFF2CC',
+        'on-status-projet-bg': '#4A2800',
+        'status-demo': '#404945',
+        'on-status-demo': '#FFFFFF',
+        'status-demo-bg': '#E7E8E6',
+        'on-status-demo-bg': '#191C1B',
+        'lane-cvags': '#E2EFDA',
+        'on-lane-cvags': '#16381A',
+        'lane-ddse': '#FFF2CC',
+        'on-lane-ddse': '#4A2800',
+        'lane-labo': '#F9E6EC',
+        'on-lane-labo': '#4D172B',
+        'lane-cnr': '#F1DDF0',
+        'on-lane-cnr': '#431841',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#E1F6EB',
+        'light-secondary': '#50625B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0E4DA',
+        'light-on-secondary-container': '#152620',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#673831',
+        'light-on-tertiary-container': '#FFEDEA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#9ED1BD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Filigrane discret PROJET -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-10 flex items-center justify-center overflow-hidden opacity-5 select-none">
+      <span class="font-display text-display-md text-light-on-surface tracking-widest -rotate-12 scale-150">PROJET — NON VALIDÉ</span>
+    </div>
+
+    <!-- En-tête institutionnel -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <nav aria-label="Fil d&#39;Ariane" class="flex flex-wrap items-center gap-1.5">
+          <a href="../accueil/Accueil.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Accueil</span>
+          </a>
+          <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Procédure Légionellose</span>
+          <span class="material-symbols-outlined text-label-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Fiche 6 — Procédure écrite intégrale</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-status-projet -->
+          <span data-component-id="badge-status-projet" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-projet-bg text-on-status-projet-bg border border-light-outline-variant">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">PROJET</span>
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">v0.1-projet · 12/12/2026</span>
+          <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Retour au logigramme</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bandeau titre + filtres -->
+    <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs max-w-3xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">FICHE 6 / PROCÉDURE ÉCRITE INTÉGRALE (PAGES 3 À 5)</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Comparaison des souches cliniques et environnementales
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Texte indexé par étape (S1 à S5) et par paragraphe (p1 à p9), avec navigation bidirectionnelle vers le logigramme à couloirs.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Imprimer A4 portrait</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtre par acteur + alerte couverture -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <div role="group" aria-label="Filtrer par acteur" class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Colonne « Qui » :</span>
+            <button type="button" data-actor="all" class="actor-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Tous (9)</button>
+            <button type="button" data-actor="cvags" class="actor-btn px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md">CVAGS (IDE)</button>
+            <button type="button" data-actor="ddse" class="actor-btn px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md">DD SE / DSP SE</button>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-status-projet-bg text-on-status-projet-bg border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Contrôle couverture : p3 absent du logigramme source · renvoi « point 7 » signalé</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau de la procédure écrite intégrale -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-light-surface-container border-b border-light-outline-variant">
+              <th class="p-gutter-md font-label text-label-md text-light-on-surface w-48">Étape</th>
+              <th class="p-gutter-md font-label text-label-md text-light-on-surface w-36">Qui</th>
+              <th class="p-gutter-md font-label text-label-md text-light-on-surface w-20">Réf.</th>
+              <th class="p-gutter-md font-label text-label-md text-light-on-surface">Contenu de la procédure</th>
+              <th class="p-gutter-md font-label text-label-md text-light-on-surface w-48">Outils &amp; Logigramme</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <!-- S1 p1 -->
+            <tr class="proc-row" data-actor="cvags">
+              <td class="p-gutter-md align-top font-title text-title-md text-light-on-surface">S1 — Obtention de la souche clinique</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-cvags text-on-lane-cvags font-label text-label-md">CVAGS (IDE)</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p1</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Se renseigner auprès du médecin clinicien/signalant si un prélèvement respiratoire bas a été effectué ; le demander pour mise en culture.
+              </td>
+              <td class="p-gutter-md align-top flex flex-col gap-1.5">
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir bloc C1.1</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S1 p2 -->
+            <tr class="proc-row" data-actor="cvags">
+              <td class="p-gutter-md align-top font-body text-body-sm text-light-on-surface-variant">S1 (suite)</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-cvags text-on-lane-cvags font-label text-label-md">CVAGS (IDE)</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p2</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Souche clinique disponible (culture positive) : contacter le laboratoire de bactériologie pour vérifier l&#39;envoi de la souche au CNR pour typage. Souche non disponible (culture négative) : demander l&#39;envoi du prélèvement au CNR (culture, co-culture amibienne, typage) en cas de suspicion de cas groupés, de cas nosocomial/EHPAD ou d&#39;antigénurie positive.
+              </td>
+              <td class="p-gutter-md align-top flex flex-col gap-1.5">
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir C1.2 / C1.3</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S1 p3 -->
+            <tr class="proc-row bg-status-projet-bg/30" data-actor="cvags">
+              <td class="p-gutter-md align-top font-body text-body-sm text-light-on-surface-variant">S1 (suite)</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-cvags text-on-lane-cvags font-label text-label-md">CVAGS (IDE)</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p3</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Réceptionner l&#39;information de SpF sur la réception ou l&#39;isolement d&#39;une souche clinique au CNR (le CNR fait un retour à SpF).
+              </td>
+              <td class="p-gutter-md align-top flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded bg-status-projet-bg text-on-status-projet-bg font-label text-label-sm">À VALIDER (absent du logigramme)</span>
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir bloc C1.4</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S1 p4 -->
+            <tr class="proc-row" data-actor="cvags">
+              <td class="p-gutter-md align-top font-body text-body-sm text-light-on-surface-variant">S1 (suite)</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-cvags text-on-lane-cvags font-label text-label-md">CVAGS (IDE)</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p4</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                À la demande de la DD SE, en cas de souche environnementale disponible : vérifier si souche clinique disponible, se renseigner sur l&#39;espèce/sérogroupe ; si identiques : récupérer la référence CNR auprès de SpF, pré-remplir les parties CVAGS des 2 formulaires CNR, les envoyer à la DD SE. Cas particuliers (terreau, VNI / apnée du sommeil / eaux atypiques) : pré-remplir le formulaire fourni par la DD SE.
+              </td>
+              <td class="p-gutter-md align-top flex flex-col gap-1.5">
+                <a href="../boite-outils-formulaires/BoiteOutilsFormulaires.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                  <span>Formulaires CNR</span>
+                </a>
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir C3.1 à C3.3</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S2 p5 -->
+            <tr class="proc-row" data-actor="ddse">
+              <td class="p-gutter-md align-top font-title text-title-md text-light-on-surface">S2 — Obtention de la souche environnementale</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-ddse text-on-lane-ddse font-label text-label-md">DD SE</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p5</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Analyse demandée dans le cadre de l&#39;enquête environnementale : préciser à l&#39;exploitant de demander au laboratoire de conserver les souches 3 mois si détection supérieure aux seuils. Si souche disponible : cas domicilié en Occitanie → informer l&#39;IDE CVAGS (mél F6.5.1) ; cas domicilié hors Occitanie → contacter l&#39;autre ARS. Exposition terreau/VNI/eaux atypiques → mél F6.5.2 et accord CNR.
+              </td>
+              <td class="p-gutter-md align-top flex flex-col gap-1.5">
+                <a href="../boite-outils-courriels/BoiteOutilsCourriels.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                  <span>Mél F6.5.1 / F6.5.2</span>
+                </a>
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir C2.1 à C2.4</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S3 p6 -->
+            <tr class="proc-row" data-actor="ddse">
+              <td class="p-gutter-md align-top font-title text-title-md text-light-on-surface">S3 — Demande de comparaison de souches</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-ddse text-on-lane-ddse font-label text-label-md">DD SE</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p6</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Condition : souche clinique et environnementale de même espèce et même sérogroupe. Demander au laboratoire d&#39;envoyer la souche au CNR avec le formulaire (mél F6.5.3) et demander confirmation. Compléter la partie « prélèvements environnementaux » du formulaire CNR de comparaison ; envoyer au CNR par mél avec copie à SpF, BAL Alerte et BAL DD SE.
+              </td>
+              <td class="p-gutter-md align-top flex flex-col gap-1.5">
+                <a href="../boite-outils-courriels/BoiteOutilsCourriels.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                  <span>Mél F6.5.3</span>
+                </a>
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir C3.4 à C3.9</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S4 p7 -->
+            <tr class="proc-row" data-actor="cvags,ddse">
+              <td class="p-gutter-md align-top font-title text-title-md text-light-on-surface">S4 — Résultat de comparaison</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">CVAGS / DD SE</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p7</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                À réception du résultat (via Bluefiles), la CVAGS en informe la DD SE si celle-ci n&#39;en a pas été destinataire.
+              </td>
+              <td class="p-gutter-md align-top">
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir C4.1 / C4.2</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S4 p8 -->
+            <tr class="proc-row" data-actor="cvags,ddse">
+              <td class="p-gutter-md align-top font-body text-body-sm text-light-on-surface-variant">S4 (suite)</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">CVAGS / DD SE</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p8</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Si demande écrite de communication du résultat : communication après occultation des mentions pouvant porter atteinte à la vie privée et au secret médical, en reprenant les termes du CNR (cf. phase III de la procédure). Échange préalable DD SE ↔ CVAGS.
+              </td>
+              <td class="p-gutter-md align-top">
+                <a href="../fiche-6-logigramme/Fiche6Logigramme.html" class="inline-flex items-center gap-1 text-light-primary hover:underline font-label text-label-md">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+                  <span>Voir bloc C4.3</span>
+                </a>
+              </td>
+            </tr>
+            <!-- S5 p9 -->
+            <tr class="proc-row" data-actor="ddse">
+              <td class="p-gutter-md align-top font-title text-title-md text-light-on-surface">S5 — Financement</td>
+              <td class="p-gutter-md align-top"><span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-lane-ddse text-on-lane-ddse font-label text-label-md">DD SE / DSP SE</span></td>
+              <td class="p-gutter-md align-top font-mono text-mono-sm text-light-primary">p9</td>
+              <td class="p-gutter-md align-top font-body text-body-md text-light-on-surface">
+                Règles de prise en charge et circuit ARS (DD SE → CME → Direction → UAR → DFM → ASR) pour les frais de port de la souche environnementale vers le CNR.
+              </td>
+              <td class="p-gutter-md align-top">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Annexe §10 Financement</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.actor-btn');
+      const rows = document.querySelectorAll('.proc-row');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const actor = btn.getAttribute('data-actor');
+          btns.forEach((b) => {
+            if (b === btn) {
+              b.className = 'actor-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+            } else {
+              b.className = 'actor-btn px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md';
+            }
+          });
+          rows.forEach((row) => {
+            const actors = (row.getAttribute('data-actor') || '').split(',');
+            if (actor === 'all' || actors.includes(actor)) {
+              row.removeAttribute('hidden');
+            } else {
+              row.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
